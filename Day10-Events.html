@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Event Handling for Automation</title>
+    <style>
+      .box {
+        width: 150px;
+        height: 150px;
+        background-color: lightgray;
+        text-align: center;
+        line-height: 150px;
+        margin-bottom: 10px;
+      }
+      .log {
+        border: 1px solid #ccc;
+        height: 100px;
+        overflow-y: scroll;
+        padding: 5px;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+    <h1>Event Handling for Automation</h1>
+
+    <div id="click-Box" class="event-box">
+        Click Me</div>
+    <div id="hover-Box" class="event-box">
+        Hover Over Me</div>
+
+    <button id="reset-Btn">Reset events</button>
+    <button id="simulate-Btn">Simulate events</button>
+
+    <h3>Event Log:</h3>
+    <div id="event-Log" class="log"></div>
+
+    <div id="doubleClickBox" style="width:150px; height:150px; background-color:rgb(27, 37, 235);">
+  Double Click Me
+</div>
+
+    <script src="Day10Events.js"></script>
+  </body>
+</html>
+
+// Step 1: Target Elements
+const clickBox = document.getElementById("click-Box");
+const hoverBox = document.getElementById("hover-Box");
+const resetBtn = document.getElementById("reset-Btn");
+const simulateBtn = document.getElementById("simulate-Btn");
+const eventLog = document.getElementById("event-Log");
+const doubleClickBox = document.getElementById("doubleclick-box");
+
+let clickCount = 0;
+
+// Utility Function to Log Messages
+function logEvent(message) {
+    console.log(message);
+  const logEntry = document.createElement("div");
+  logEntry.textContent = message;
+  eventLog.appendChild(logEntry);
+  eventLog.scrollTop = eventLog.scrollHeight;
+}
+
+// Click Event
+clickBox.addEventListener("click", () => {
+  clickCount++;
+  clickBox.style.backgroundColor = "lightgreen";
+  clickBox.textContent = `Clicked ${clickCount} time(s)`;
+  logEvent(`Box clicked ${clickCount} time(s)`);
+});
+
+// Mouse Over Event
+hoverBox.addEventListener("mouseenter", () => {
+  hoverBox.style.backgroundColor = "yellow";
+  hoverBox.textContent = "Mouse Over!";
+  logEvent("Mouse entered hover box");
+});
+
+hoverBox.addEventListener("mouseleave", () => {
+  hoverBox.style.backgroundColor = "lightgray";
+  hoverBox.textContent = "Hover Over Me";
+  logEvent("Mouse left hover box");
+});
+
+// Reset Event
+resetBtn.addEventListener("click", () => {
+  clickCount = 0;
+  clickBox.style.backgroundColor = "lightgray";
+  clickBox.textContent = "Click Me";
+  hoverBox.style.backgroundColor = "lightgray";
+  hoverBox.textContent = "Hover Over Me";
+  eventLog.innerHTML = "";
+  logEvent("Reset all elements");
+});
+
+// Simulate Event
+simulateBtn.addEventListener("click", () => {
+  logEvent("Simulating click + hover events...");
+  clickBox.click();
+  hoverBox.dispatchEvent(new Event("mouseenter"));
+  hoverBox.dispatchEvent(new Event("mouseleave"));
+  logEvent("Simulation complete");
+});
+
+//Doublle Click Event
+clickBox.addEventListener("dblclick", () => {
+  clickCount += 2; // Increment by 2 for double click
+  clickBox.style.backgroundColor = "blue";
+  clickBox.textContent = `Double Clicked! Total: ${clickCount}`;
+  logEvent(`Box double clicked! Total clicks: ${clickCount}`);
+});

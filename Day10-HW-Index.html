@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Day 10 - Event Handling Practice</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 40px; }
+      .box { width: 120px; height: 120px; background: rgb(247, 62, 225);
+             text-align: center; line-height: 120px; margin: 10px; display: inline-block; }
+      #log { border: 1px solid #ccc; height: 120px; overflow-y: scroll; padding: 5px; }
+      button { margin: 5px; padding: 8px 16px; cursor: pointer; }
+      p { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Event Handling Practice</h2>
+
+    <div id="clickBox" class="box">Click Me</div>
+    <div id="hoverBox" class="box">Hover Me</div>
+    <div id="doubleBox" class="box">Double Click Me</div>
+
+    <br/>
+    <button id="resetBtn">Reset</button>
+    <button id="simulateBtn">Simulate Events</button>
+
+    <div>
+      <label for="usernameInput">Enter Username:</label>
+      <input type="text" id="usernameInput" placeholder="Type here..." />
+      <button id="submitBtn">Submit</button>
+    </div>
+
+    <h3>Event Log</h3>
+    <div id="log"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const logDiv = document.getElementById("log");
+        const usernameInput = document.getElementById("usernameInput");
+        const submitBtn = document.getElementById("submitBtn");
+
+        // log helper
+        function log(message) {
+          const p = document.createElement("p");
+          p.textContent = message;
+          logDiv.appendChild(p);
+          logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        // Log every key pressed
+        usernameInput.addEventListener("keydown", (event) => {
+          log(`Key pressed: ${event.key}`);
+        });
+
+        // Submit button click
+        submitBtn.addEventListener("click", () => {
+          const username = usernameInput.value.trim();
+          if (username) {
+            log(`Form Submitted! Username: ${username}`);
+          } else {
+            log("Form Submitted! (No username entered)");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
